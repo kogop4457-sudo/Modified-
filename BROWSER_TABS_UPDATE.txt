@@ -1,0 +1,12 @@
+ZN META TOOLS - Browser Tabs Update
+
+Changes:
+- Starts with one active browser tab.
+- Plus button adds tabs up to 30 active tabs.
+- Master Start/Stop controls all currently active tabs.
+- Each tab has its own Run/Stop, CLR, Zoom, and minus (close) controls.
+- Closing a tab removes only that tab; remaining tabs keep their own state.
+- Zoom behavior remains unchanged.
+
+Build verification:
+The source changes were packaged, but Gradle assembleDebug could not be completed in this environment because the Gradle distribution download host was unreachable. Open the project in Android Studio and run Gradle sync/build to verify against your local SDK.

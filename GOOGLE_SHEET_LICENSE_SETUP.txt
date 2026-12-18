@@ -1,0 +1,22 @@
+ZN META TOOLS Google Sheet + Apps Script License Setup
+
+1) Create a Google Sheet and name its tab Sheet1.
+2) Row 1 must contain: DeviceID | Status | Expiry | Note
+3) Add each device HWID in column A, ACTIVE or BLOCKED in column B,
+   and an expiry date in column C (e.g. 2027-12-31). Format column C as Date.
+4) Open Extensions > Apps Script. Paste the supplied Code.gs.
+5) In Code.gs, set SHEET_ID to the ID from your Google Sheet URL.
+6) Deploy > New deployment > Web app.
+   Execute as: Me
+   Who has access: Anyone
+   Deploy, authorize, then copy the URL ending in /exec.
+7) In app/src/main/java/com/example/license/RemoteLicenseConfig.kt,
+   replace PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE with that /exec URL.
+8) Build and install the APK. App checks online on launch/retry; Sheet edits
+   (ACTIVE/BLOCKED/expiry) take effect on the next live check.
+
+Note: Anyone can reach the web app endpoint, but only your script reads/writes
+the Sheet. Do not put Google account passwords or private API secrets in the APK.
+The HWID is a client-provided identifier, so this basic setup is convenient but
+not tamper-proof against a determined app modifier. For stronger security, add
+server-side authentication/rate limits and signed challenge responses.
